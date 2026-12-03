@@ -6,12 +6,12 @@
 > - **Practitioner's role decided.** Alexis Popich (EAMP, Washington) is a service provider acting for HolisticMe, Inc. under a service agreement, not an independent recipient. Pages describe her that way and say we don't sell or share data with her (Tasks 1, 2, 4). Former counsel question C2 becomes "does the agreement meet the processor contract rules" (Task 7).
 > - **Training copies are opt-in.** A separate, optional box, unchecked by default, asked on every review including follow-ups. A de-identified copy is made only for reviews where it was ticked. This replaces the disclosure-only design (spec D18 as written on 2026-11-30). The "No research use" paragraph now stays true as written, with the opt-in named (Tasks 1, 2, 3, 4, 7).
 > - **Deletion as built.** Unpaid requests deleted after 7 days. In the app, a review can be deleted when it is unpaid, delivered, refunded or canceled; while it is paid, submitted, in review or reviewed the app says why it can't (backend answers 409 `review_in_progress`). Account deletion removes everything whatever the status: requests, answers, labels, reports, report PDFs, remembered health answers, tongue scan photos and waitlist sign-ups. Training copies already made under the opt-in, and practitioner access-log rows (no health data), are kept (Tasks 1, 2, 3).
-> - **Refunds as built.** Automatic full refund if answers haven't reached us within 14 days of payment; full refund if the practitioner declines a request; any other refund by request to support. The old "at our discretion after she starts" default is gone (Task 4).
+> - **Refunds as built.** Automatic full refund if answers haven't reached us within 14 days of payment; any other refund is handled by hand through support (`reviewadmin refund` for a `paid` request, the Stripe dashboard after that). There is no practitioner decline step: if she thinks the user should see a healthcare provider she ticks "refer" with a reason and the report is still delivered. The old "at our discretion after she starts" default is gone (Task 4).
 > - **Availability.** Washington State residents only, signed-in account, and on iPhone only in the US App Store. Payment is a Stripe Payment Link, Stripe acting as payment processor (Tasks 1, 4).
 > - **Store decisions that touch these pages.** Google Play Health apps declaration is "Health and fitness", so pages must not describe the review as medical or telehealth. The Play listing may carry Google's required "not a medical device…" sentence as a store-only exception; that sentence never appears on these pages (Ground rules, Task 6).
 > - **New disclosures found while checking the code:** the out-of-state "Notify me" waitlist (email + state, deleted with the account), the in-person "See Alexis" link in the report, and vendor copies kept by Stripe and Postmark (Tasks 1, 2, 4, 7).
 > - **Copy rule tightened.** The terms' health-disclaimer bullet now quotes the report disclaimer verbatim instead of paraphrasing it, so the only uses of "diagnosis"/"treatment" on new text are the two verbatim sentences (Task 4).
-> - **Implementation gate.** At `567ef8b` I found no training opt-in field and no practitioner decline route on the backend branch, and the spec still reads D18 "no checkbox". Pages describe the decided behavior; Task 6 confirms both are built before anything is published.
+> - **Training opt-in is built on the backend** (`d506706`): optional `trainingConsent` on create, stored per request with a timestamp, training copy made only when true, follow-ups carry their own value and never inherit it. The app's optional unchecked box is being added. Task 6 verifies the whole path on staging. The spec still reads D18 "no checkbox"; the founder decision overrides it.
 > - **Counsel questions** renumbered and updated (Task 7). Still open: C1 MHMDA separate consents (flagged, may change consent boxes before launch), C2 processor agreement, C3 training opt-in and withdrawal, C4 de-identification, C5 disclaimers, C6 age, C7 refunds, C8 residency and storefront, C9 practitioner record retention, C10 access log kept after deletion, C11 vendor-held copies, C12 terms license for training copies, C13 in-person link.
 
 **Goal:** Update the public legal pages for the paid practitioner tongue review: disclose what is collected, who sees it (the practitioner as our service provider), the optional de-identified training copy, Stripe and email handling, deletion and refunds; add a Washington My Health My Data Act (MHMDA) Consumer Health Data Privacy Policy page linked from the homepage. These pages must be **live before** any App Store / Play submission of the mobile build (spec §11).
@@ -29,7 +29,7 @@
 - Work in `~/repo/holisticme-legal-tcm-practitioner-review` on `feat/tcm-practitioner-review` (branched from `main`). Never commit to `main`.
 - **Not legal advice.** Every new or changed sentence goes to counsel before merge (Task 7). Do not merge or deploy until the founder confirms counsel signed off.
 - The older branch `feat/review-pilot-privacy` (July 2026 pilot: voice notes, ≥6 scans, "no research use" for review data) is **superseded**; do not merge it. This plan starts from `main`.
-- Describe only what the code does (backend README "Practitioner review", mobile plan Tasks 4, 7, 8). If an implementation detail changes, change the page. Where a founder decision isn't built yet (training opt-in, practitioner decline), the page text waits on Task 6.
+- Describe only what the code does (backend README "Practitioner review", mobile plan Tasks 4, 7, 8). If an implementation detail changes, change the page. Task 6 verifies the training opt-in end to end on staging before publishing.
 - **Copy rules (founder).** No "diagnose", "diagnosis", "treat", "treatment", "cure" or disease names on new or changed text, except the two verbatim disclaimer sentences: consent (b) and the report disclaimer (`ReportDisclaimer` in backend `review_copy.go`). Google Play's "not a medical device…" sentence belongs only in the Play listing, never on these pages. Plain English, no marketing words, none of the phrasing on the no-AI-slop list (for example "comprehensive", "robust", "seamless", "leverage", "Additionally", "Furthermore"). Keep each disclosure in one place and link to it.
 - Pages describe the review as a constitution assessment and food guidance from a licensed practitioner, never as medical care or telehealth, to match the Play "Health and fitness" declaration.
 - Set "Last updated" / "Effective" to the day the pages go live, in each page you change.
@@ -48,9 +48,9 @@
 | Payment: Stripe Payment Link opened in a browser sheet; Stripe acts as payment processor and gets the request reference and email only, never health data; we never see card details | D2, spec §8 |
 | Email (Postmark): practitioner and founder emails contain no health data; reminder and refund emails contain no health data; the user gets "your report is ready" with their own report PDF attached | spec §8, setup guide Part 8 |
 | Analytics: 9 funnel events with no properties; nothing from the check-in or report | spec §8 |
-| Training copy: **only if the user ticks a separate optional box (unchecked by default), asked on every review including follow-ups.** On delivery, each usable photo not marked as showing the face is copied with a new random id, photo metadata removed, with the AI's reading and the practitioner's labels; no user/request/scan/device ids, answers, health context, report text or exact time (month only); used to measure and improve the tongue analysis; not re-identified; kept after account deletion | founder 2026-12-01..03 (replaces D18 disclosure-only), spec §6.7 |
+| Training copy: **only if the user ticks a separate optional box (unchecked by default), asked on every review including follow-ups.** On delivery, each usable photo not marked as showing the face is copied with a new random id, photo metadata removed, with the AI's reading and the practitioner's labels; no user/request/scan/device ids, answers, health context, report text or exact time (month only); used to measure and improve the tongue analysis; not re-identified; kept after account deletion | founder 2026-12-01..03 (replaces D18 disclosure-only), spec §6.7, backend `d506706` (`trainingConsent`, `training_consent_at`) |
 | Deletion: unpaid requests deleted after 7 days; in the app a review can be deleted when unpaid, delivered, refunded or canceled, not while paid / submitted / in review / reviewed; account deletion removes all review requests, answers, labels, reports, report PDFs, remembered health answers, tongue scan photos and waitlist sign-ups whatever the status; paid but never sent → refunded at 14 days and the unsent draft cleared; access-log rows (ids, action, time; no health data) and training copies made under the opt-in remain | backend README "Deletion", `DeleteRequest`, `user.go`, founder 2026-12-01 |
-| Refunds: automatic full refund if answers haven't reached us within 14 days of payment; full refund if the practitioner declines the request; any other refund by email to support@holisticme.app | founder 2026-12-01..03, backend sweep, setup guide Part 8 |
+| Refunds: automatic full refund if answers haven't reached us within 14 days of payment; any other refund by email to support@holisticme.app, done by hand (`reviewadmin refund` while `paid`, Stripe dashboard after). No practitioner decline: a "refer to a healthcare provider" flag still delivers the report | backend sweep, README "Support", setup guide Part 8 |
 | Not medical care; consent (b) wording; report disclaimer | spec §3.6, backend `ReportDisclaimer` |
 
 ---
@@ -82,7 +82,7 @@
 - [ ] **Step 4: Section 3** — add after the GingerBee chat bullet:
 
 ```html
-      <li>Operate the paid practitioner review: send the photos and answers you submit to the licensed practitioner preparing your review for us, deliver your report in the app and by email, remind you if your answers didn't finish sending after payment, refund you when the review terms say so, and remember your pregnancy, cycle and medicine answers so the next review can be prefilled</li>
+      <li>Operate the paid practitioner review: send the photos and answers you submit to the licensed practitioner preparing your review for us, deliver your report in the app and by email, remind you if your answers didn't finish sending after payment, refund you automatically if they never do, and remember your pregnancy, cycle and medicine answers so the next review can be prefilled</li>
       <li>If you opt in for a review, make de-identified copies of the reviewed photos and the practitioner's notes on them to measure and improve the accuracy of our tongue analysis (see Practitioner Review Service in Section 4)</li>
 ```
 
@@ -314,11 +314,11 @@ git commit -m "docs(data-privacy): practitioner review export, deletion, Washing
 ```html
     <h3>4.4 Practitioner Reviews</h3>
     <ul>
-      <li><strong>What it is:</strong> a one-time review of your tongue photos and check-in answers by a Washington-licensed East Asian Medicine Practitioner who works for HolisticMe, Inc. under a service agreement and is named with her license before you pay. The report is a constitution assessment and food guidance. It is not medical care and does not create an ongoing practitioner relationship.</li>
+      <li><strong>What it is:</strong> a one-time review of your tongue photos and check-in answers by a Washington-licensed East Asian Medicine Practitioner who works for HolisticMe, Inc. under a service agreement and is named with her license before you pay. The report is a constitution assessment and food guidance. It is not medical care and does not create an ongoing practitioner relationship. If the practitioner thinks you should see a healthcare provider, your report says so and is still delivered.</li>
       <li><strong>Who can buy it:</strong> adults who live in Washington State and have a signed-in GingerBee account. On iPhone, the review is offered only in the United States App Store. By paying, you confirm you live in Washington State.</li>
       <li><strong>Price and payment:</strong> the price is shown in the app before you pay. Payment is a one-time charge processed by Stripe, our payment processor, through a payment page that opens in the app. It is not an App Store or Google Play purchase and does not renew.</li>
       <li><strong>Timing:</strong> we aim to deliver your report within the number of days shown in the app, counted from when your answers reach us.</li>
-      <li><strong>Refunds:</strong> if your answers have not reached us within 14 days of payment, we refund you in full automatically. If the practitioner decides she can't review your request, we cancel it and refund you in full. For any other refund request, email <a href="mailto:support@holisticme.app">support@holisticme.app</a>.</li>
+      <li><strong>Refunds:</strong> if your answers have not reached us within 14 days of payment, we refund you in full automatically. For any other refund request, email <a href="mailto:support@holisticme.app">support@holisticme.app</a>.</li>
       <li><strong>Your answers:</strong> you agree to answer accurately, including about pregnancy and medicines, because the practitioner relies on them to keep guidance safe for you.</li>
       <li><strong>Optional de-identified copies:</strong> if you tick the optional box on the consent screen for a review, you allow us to keep and use de-identified copies of that review's photos and the practitioner's notes on them to improve our tongue analysis, as described in our <a href="/privacy.html">Privacy Policy</a>, Section 4. Leaving it unchecked does not change your review.</li>
       <li><strong>Follow-ups:</strong> a follow-up review with the same practitioner is a separate one-time purchase at the price shown in the app, with the same terms. The optional box is asked again.</li>
@@ -326,7 +326,7 @@ git commit -m "docs(data-privacy): practitioner review export, deletion, Washing
     </ul>
 ```
 
-(Founder decided the refund rules 2026-12-01..03; the earlier "at our discretion after she starts" default is removed. Counsel C7 reviews the result.)
+(Refunds as built: the 14-day automatic refund in the sweep; everything else by hand through support. The earlier "at our discretion after she starts" default is removed. Counsel C7 reviews the result.)
 
 - [ ] **Step 3: Section 7 Health Disclaimer** — add a bullet that quotes the report disclaimer verbatim (copy it from backend `review_copy.go` `ReportDisclaimer` at the time you edit; it must match character for character):
 
@@ -385,8 +385,7 @@ Open `http://localhost:8765/`, `/privacy.html`, `/consumer-health-privacy.html`,
 - [ ] **Step 2: Cross-check against the implementation**
 
 For each row of "What the pages must say", find the sentence on the pages that covers it and the code that makes it true (backend README / handler, mobile plan task). Any mismatch: fix the page or raise it with the founder. In particular:
-- **Training opt-in is built** (not on the backend branch at `567ef8b`): a per-request opt-in stored with the consents, a third consent box in the app that starts unchecked and is shown on follow-ups too, and the delivery step making a training copy only when it is ticked. Record the backend and mobile commits here. Until all three exist, do not publish.
-- **Practitioner decline is built** (no decline route found at `567ef8b`): she can decline from the portal, the request ends `canceled`, Stripe refunds in full, and a `canceled` request can be deleted in the app. Until it exists, either wait or remove the decline sentence from terms 4.4 with the founder's OK.
+- **Training opt-in, verify on staging** (backend `d506706`; app checkbox in progress, record its commit here): the consent screen shows the optional box unchecked; a review with it unticked delivers with no `training_tongue_labels` row and no `training/` image; a review with it ticked stores `training_consent` + `training_consent_at` and gets a copy per usable, non-face photo; a follow-up shows the box unticked again and doesn't inherit the parent's choice.
 - **Withdrawing the training opt-in before delivery** has a support path (a `reviewadmin` command or a documented step) so the promise in Privacy Section 4 and MHMDA Section 4 can be kept.
 - **iPhone US-only**: the mobile build is limited to the US storefront or gates the review entry to it (store report decision 1).
 - **Service agreement** with the practitioner is signed and says what Privacy Sections 4–5 say (use only for our reviews, confidentiality, no sale, deletion on our instruction).
@@ -456,9 +455,9 @@ C5. Consent (b) and disclaimers. Confirm the wording keeps the service outside t
 C6. Age. Should reviews be adults only (18+)? The app asks for birth date; we can block under-18 at that
     step if needed.
 
-C7. Refund terms in terms.html 4.4 (automatic full refund at 14 days if answers never arrive; full refund
-    if the practitioner declines; other requests by email to support): acceptable under Washington
-    consumer protection law? Do we need to state when we refuse a refund?
+C7. Refund terms in terms.html 4.4 (automatic full refund at 14 days if answers never arrive; any other
+    refund by email to support, decided by hand; no refund rule once the practitioner has started):
+    acceptable under Washington consumer protection law? Do we need to state when we refuse a refund?
 
 C8. Residency and storefront. Out-of-state users who travel to Washington, or Washington residents who
     move: anything we must do beyond the self-attestation "Do you currently live in Washington State?"
@@ -501,7 +500,7 @@ git commit -m "docs: counsel questions for the practitioner review pages"
 
 ### Task 8: Publish (after counsel sign-off, before app submission)
 
-- [ ] **Step 1:** Confirm Task 6 Step 2 is fully ticked (training opt-in and decline built, storefront limit in place, service agreement signed). Do not publish otherwise.
+- [ ] **Step 1:** Confirm Task 6 Step 2 is fully ticked (training opt-in verified on staging, storefront limit in place, service agreement signed). Do not publish otherwise.
 - [ ] **Step 2:** Replace `PUBLISH_DATE` and every "Last updated" date with the go-live date; commit.
 - [ ] **Step 3:** Open a PR to `main`; the founder merges after reading the final diff.
 - [ ] **Step 4:** After the hosting deploy finishes, open `https://<legal host>/consumer-health-privacy.html` and `/privacy.html` and confirm the new text is live (the mobile plan's App Store / Play prerequisites check this).
