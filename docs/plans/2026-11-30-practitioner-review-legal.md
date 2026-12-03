@@ -374,7 +374,7 @@ git commit -m "docs: link the Consumer Health Data Privacy Policy from the homep
 
 ### Task 6: Local preview and consistency check
 
-- [ ] **Step 1: Serve and look at every changed page**
+- [x] **Step 1: Serve and look at every changed page**
 
 ```bash
 python3 -m http.server 8765
@@ -385,7 +385,7 @@ Open `http://localhost:8765/`, `/privacy.html`, `/consumer-health-privacy.html`,
 - [ ] **Step 2: Cross-check against the implementation**
 
 For each row of "What the pages must say", find the sentence on the pages that covers it and the code that makes it true (backend README / handler, mobile plan task). Any mismatch: fix the page or raise it with the founder. In particular:
-- **Training opt-in, verify on staging** (backend `d506706`; app checkbox in progress, record its commit here): the consent screen shows the optional box unchecked; a review with it unticked delivers with no `training_tongue_labels` row and no `training/` image; a review with it ticked stores `training_consent` + `training_consent_at` and gets a copy per usable, non-face photo; a follow-up shows the box unticked again and doesn't inherit the parent's choice.
+- **Training opt-in, verify on staging** (backend `d506706`, withdrawal `618047f`; app checkbox `d8e4412`, latest choice sent on intake `f4e4db7`): the consent screen shows the optional box unchecked; a review with it unticked delivers with no `training_tongue_labels` row and no `training/` image; a review with it ticked stores `training_consent` + `training_consent_at` and gets a copy per usable, non-face photo; a follow-up shows the box unticked again and doesn't inherit the parent's choice.
 - **Withdrawing the training opt-in before delivery** has a support path (a `reviewadmin` command or a documented step) so the promise in Privacy Section 4 and MHMDA Section 4 can be kept.
 - **iPhone US-only**: the mobile build is limited to the US storefront or gates the review entry to it (store report decision 1).
 - **Service agreement** with the practitioner is signed and says what Privacy Sections 4–5 say (use only for our reviews, confidentiality, no sale, deletion on our instruction).
@@ -396,7 +396,11 @@ For each row of "What the pages must say", find the sentence on the pages that c
 - The training copy excludes `face_visible` photos and keeps month only (`training_tongue_labels`).
 - Postmark's message retention setting (setup guide Part 2) is known and fits "Postmark (email delivery)" in MHMDA Section 3; raise with the founder if report PDFs stay in Postmark's activity log for long.
 
-- [ ] **Step 3: Grep for leftovers and copy rules**
+**Checked 2026-12-03** against backend `5d07047` (feat/tcm-practitioner-review HEAD) and app `b27cef3` (feat/tcm-practitioner-review HEAD). Code checks that match the pages: consent version `2026-12-03b` and consent (a) "send them to a licensed practitioner who prepares the review for GingerBee"; create body carries no answers or scan ids, answers stay in the app's encrypted store until `paid`; 1–3 photos (`reviewMaxScans = 3`); answers, health context, assessment and draft snapshot sealed with AES-256-GCM; Stripe gets `client_reference_id` and `prefilled_email` only; 9 funnel events, no properties; sweep deletes unpaid at 7 days, refunds at 14 days; one-review delete removes request, labels, report and PDF only (not tongue scans or health context); account deletion as listed above, access log kept; access log covers `sign_in`, views, saves (reveal is inside `save_blind`), `submit_report` (no sign-out row); training copy only when `training_consent` is true, re-read after the delivered CAS, `reviewadmin training-off` refuses delivered requests; face-visible and unusable photos skipped, month only, image re-encoded; training box only on the consent and pay screen, new draft for follow-ups; review entry hidden on iOS outside the US storefront (fails closed); consent screen links `/privacy`, `/terms`, `/consumer-health-privacy` on `legal.holisticme.app` (Cloudflare serves extensionless paths; `/privacy` and `/terms` return 200 today). Pages at 375 px: no sideways scroll, tables fit. No page changes needed.
+
+Still open (not checkable in code): staging E2E of the training opt-in; service agreement signed; Postmark retention (not in the setup guide; fills `POSTMARK_RETENTION_DAYS`); the app's birth-date wheel still allows 13+ while Terms 4.4 says 18 or older (C6).
+
+- [x] **Step 3: Grep for leftovers and copy rules**
 
 ```bash
 grep -n "PUBLISH_DATE\|POSTMARK_RETENTION_DAYS\|voice note\|Voice note\|six scans\|6 scans" *.html
