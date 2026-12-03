@@ -12,7 +12,7 @@
 > - **New disclosures found while checking the code:** the out-of-state "Notify me" waitlist (email + state, deleted with the account), the in-person "See Alexis" link in the report, and vendor copies kept by Stripe and Postmark (Tasks 1, 2, 4, 7).
 > - **Copy rule tightened.** The terms' health-disclaimer bullet now quotes the report disclaimer verbatim instead of paraphrasing it, so the only uses of "diagnosis"/"treatment" on new text are the two verbatim sentences (Task 4).
 > - **Training opt-in is built on the backend** (`d506706`): optional `trainingConsent` on create, stored per request with a timestamp, training copy made only when true, follow-ups carry their own value and never inherit it. The app's optional unchecked box is being added. Task 6 verifies the whole path on staging. The spec still reads D18 "no checkbox"; the founder decision overrides it.
-> - **Counsel questions** renumbered and updated (Task 7). Still open: C1 MHMDA separate consents (flagged, may change consent boxes before launch), C2 processor agreement, C3 training opt-in and withdrawal, C4 de-identification, C5 disclaimers, C6 age, C7 refunds, C8 residency and storefront, C9 practitioner record retention, C10 access log kept after deletion, C11 vendor-held copies, C12 terms license for training copies, C13 in-person link.
+> - **Counsel questions** renumbered and updated (Task 7). Still open: C1 MHMDA separate consents (flagged, may change consent boxes before launch), C2 processor agreement, C3 training opt-in and withdrawal, C4 de-identification, C5 disclaimers, C6 age, C7 refunds, C8 residency and storefront, C9 practitioner record retention, C10 access log kept after deletion, C11 vendor-held copies, C12 terms license for training copies, C13 in-person link, C14 English-only policies vs Chinese consent text.
 
 **Goal:** Update the public legal pages for the paid practitioner tongue review: disclose what is collected, who sees it (the practitioner as our service provider), the optional de-identified training copy, Stripe and email handling, deletion and refunds; add a Washington My Health My Data Act (MHMDA) Consumer Health Data Privacy Policy page linked from the homepage. These pages must be **live before** any App Store / Play submission of the mobile build (spec §11).
 
@@ -399,11 +399,11 @@ For each row of "What the pages must say", find the sentence on the pages that c
 - [ ] **Step 3: Grep for leftovers and copy rules**
 
 ```bash
-grep -n "PUBLISH_DATE\|voice note\|Voice note\|six scans\|6 scans" *.html
+grep -n "PUBLISH_DATE\|POSTMARK_RETENTION_DAYS\|voice note\|Voice note\|six scans\|6 scans" *.html
 grep -n -i -E "diagnos|treat|cure|medical device|telehealth" privacy.html consumer-health-privacy.html data-privacy.html terms.html
 ```
 
-Expected: first grep shows only `PUBLISH_DATE` (until Task 8); the pilot's voice notes and ≥6 scans must not appear. Second grep shows only consent (b) or the verbatim report disclaimer in new text, plus the pre-existing terms Section 7 highlight sentence; "medical device" and "telehealth" must not appear at all.
+Expected: first grep shows only `PUBLISH_DATE` and `POSTMARK_RETENTION_DAYS` (until Task 8); the pilot's voice notes and ≥6 scans must not appear. Second grep shows only consent (b) or the verbatim report disclaimer in new text, plus the pre-existing terms Section 7 highlight sentence; "medical device" and "telehealth" must not appear at all.
 
 ---
 
@@ -482,6 +482,11 @@ C13. In-person link. The report may link to the practitioner's own practice (no 
     her acting as our service provider for reviews, can she use anything from a review if the user
     later books with her practice, and do we need to say so?
 
+C14. Language. The privacy policy, Consumer Health Data Privacy Policy and terms are in English only,
+    while the app shows the consent text in Chinese too (`review_copy.go` ZH strings). Is English-only
+    acceptable for Washington users who read the consent in Chinese, or do the policies need a Chinese
+    version, and which text controls if they differ?
+
 For the founder (not counsel): terms.html Section 7 already says the app "should not be used to diagnose,
 treat, cure, or prevent any disease". It predates this work and is not one of the two allowed verbatim
 disclaimers. Keep, reword, or ask counsel?
@@ -501,7 +506,7 @@ git commit -m "docs: counsel questions for the practitioner review pages"
 ### Task 8: Publish (after counsel sign-off, before app submission)
 
 - [ ] **Step 1:** Confirm Task 6 Step 2 is fully ticked (training opt-in verified on staging, storefront limit in place, service agreement signed). Do not publish otherwise.
-- [ ] **Step 2:** Replace `PUBLISH_DATE` and every "Last updated" date with the go-live date; commit.
+- [ ] **Step 2:** Replace `PUBLISH_DATE` and every "Last updated" date with the go-live date, and `POSTMARK_RETENTION_DAYS` (privacy.html Section 7, consumer-health-privacy.html Section 5) with the Postmark message retention period set in the Postmark account (setup guide Part 2); commit.
 - [ ] **Step 3:** Open a PR to `main`; the founder merges after reading the final diff.
 - [ ] **Step 4:** After the hosting deploy finishes, open `https://<legal host>/consumer-health-privacy.html` and `/privacy.html` and confirm the new text is live (the mobile plan's App Store / Play prerequisites check this).
 - [ ] **Step 5:** Hand the founder the matching store answers so they say what the pages say: App Privacy and Play Data safety list health info, photos, email and purchase history; the practitioner is a service provider, so not "shared" in Play Data safety; training use is optional. Play Health apps declaration "Health and fitness". The Play listing's "not a medical device…" sentence stays in the listing only.
