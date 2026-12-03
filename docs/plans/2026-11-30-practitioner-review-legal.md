@@ -416,7 +416,7 @@ Expected: first grep shows only `PUBLISH_DATE` and `POSTMARK_RETENTION_DAYS` (un
 **Files:**
 - Create: `docs/plans/2026-11-30-practitioner-review-counsel-questions.md`
 
-- [ ] **Step 1: Write the questions file**
+- [x] **Step 1: Write the questions file** (written 2026-12-03; the file is the current version and supersedes the draft below, e.g. consent (a) is quoted at version `2026-12-03b`)
 
 ```markdown
 # Practitioner review: questions for counsel
@@ -499,7 +499,7 @@ treat, cure, or prevent any disease". It predates this work and is not one of th
 disclaimers. Keep, reword, or ask counsel?
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add docs/plans/2026-11-30-practitioner-review-counsel-questions.md
