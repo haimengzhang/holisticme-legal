@@ -451,6 +451,9 @@ C4. De-identification. Does the training copy (new id, photo metadata removed, m
 C5. Consent (b) and disclaimers. Confirm the wording keeps the service outside the practice of medicine /
     East Asian medicine in a way that matters for liability, and that "licensed practitioner" + "food
     guidance, not medical care" is accurate given she is licensed and acting under her license.
+    Also review the existing Terms disclaimers, which the founder decided to keep unchanged pending
+    counsel: the top "Medical Disclaimer" box in terms.html ("not a substitute for professional medical
+    advice, diagnosis, or treatment") and the Section 7 sentence listed for the founder below.
 
 C6. Age. Should reviews be adults only (18+)? The app asks for birth date; we can block under-18 at that
     step if needed.
