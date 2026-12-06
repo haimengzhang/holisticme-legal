@@ -19,19 +19,20 @@ before the pages go live and the app is submitted.
     healthcare provider."
   - Optional training box (c), unchecked by default, under the heading "Optional", app copy: "Help
     GingerBee improve tongue readings with your data". There is no further line about it on the
-    screen. The links to the Washington policy, the Privacy Policy and the Terms sit directly under
-    the box.
+    screen. One link, "Terms and privacy", sits directly under the box.
   - Report disclaimer, printed on every report: "This report is a constitution assessment and food
     guidance from a licensed practitioner. It is not a medical diagnosis or treatment. Consult a
     healthcare provider for medical concerns. If you are pregnant, trying to conceive, breastfeeding,
     or taking blood thinners, check with your doctor before changing your diet."
   - Residency question before the check-in: "Do you currently live in Washington State?"
-- The consent screen links to the Privacy Policy, Terms of Service and the Washington policy.
+- The consent screen has one link, "Terms and privacy" (founder decision 2026-12-06; it had three). It
+  opens the front page of the legal site, which lists the Privacy Policy, the Terms of Service, Data &
+  Privacy Choices and the Washington policy. The app has no direct link to the Washington policy.
 - Pages use two placeholders that we fill at publish: `PUBLISH_DATE` and `POSTMARK_RETENTION_DAYS`.
 
 Checked against backend commit `5d07047` and app commit `b27cef3`. The pages describe what that code does.
 The consent screen texts above were re-checked on 2026-12-06 against backend commit `a964a16` and app
-commit `4ffc73b`.
+commit `4ffc73b`, and the single link against the app commit that follows it.
 
 ## Founder decisions already made
 
@@ -46,6 +47,7 @@ commit `4ffc73b`.
 | 2026-12-03 | Terms 4.4 asks the buyer to confirm they are 18 or older. Age question C6 stays open. |
 | 2026-12-03 | Keep the existing Terms disclaimers unchanged until counsel answers C5. |
 | 2026-12-06 | No checkbox for collecting the photos and answers and sending them to the practitioner: paying for the review implies it. The payment screen states it in one sentence above Pay (statement (a) above). Counsel to confirm, C1. |
+| 2026-12-06 | The payment screen has one link, "Terms and privacy", to the legal site's front page, in place of three separate links. Counsel to confirm, C3. |
 | 2026-12-06 | The optional training box is a short title, "Help GingerBee improve tongue readings with your data", with no line of detail on the screen. What is kept and how is described in the policies linked under the box. Counsel to confirm, C3. |
 
 ## Questions
@@ -80,8 +82,11 @@ this meet the old promise and MHMDA consent for this use? Do existing users need
 Privacy Section 9 ("We will notify you of significant changes via email or in-app notification")? Is
 keeping copies after withdrawal or account deletion acceptable because they are de-identified? Since
 2026-12-06 the box reads "Help GingerBee improve tongue readings with your data" and the screen says
-nothing more about it; the detail is in the policies linked directly under the box. Is that label
-specific and informed enough for this opt-in, or must the screen itself say what is kept?
+nothing more about it; the detail is in the policies, reached through the one link under the box
+("Terms and privacy", which opens the legal site's front page). Is that label specific and informed
+enough for this opt-in, or must the screen itself say what is kept? And does the app need its own
+direct link to the Washington policy (RCW 19.373.020 asks for a link on the homepage), or is the link
+on the legal site's front page enough?
 
 **C4. De-identification.**
 Washington policy, Section 3: "We take reasonable measures so it cannot be linked to you, we commit not
