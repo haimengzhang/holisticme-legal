@@ -8,17 +8,19 @@ before the pages go live and the app is submitted.
 - Branch `feat/tcm-practitioner-review` of `holisticme-legal`. Changed pages: `privacy.html`,
   `consumer-health-privacy.html` (new, Washington My Health My Data Act policy), `data-privacy.html`,
   `terms.html`, `index.html` (homepage link to the new policy).
-- In-app texts (backend `internal/services/review_copy.go`, consent version `2026-12-03b`):
-  - Consent (a), required: "I agree GingerBee may collect my photos and answers and send them to a
-    licensed practitioner who prepares the review for GingerBee."
-  - Consent (b), required: "I understand this is a constitution assessment and food guidance, not a
-    medical diagnosis or treatment, and does not replace seeing a healthcare provider."
-  - Optional training box (c), unchecked by default, app copy: "Let GingerBee keep a copy of my photos
-    and the practitioner's tongue notes, with my name and details removed, to improve tongue readings.
-    Optional."
-  - Line under the boxes: "GingerBee keeps de-identified copies of your photos and the practitioner's
-    notes on them, to improve its tongue analysis, only if you tick the optional box. You get the same
-    report either way."
+- In-app texts (backend `internal/services/review_copy.go`, consent version `2026-12-06b`; changed by
+  the founder on 2026-12-06, see "Founder decisions already made"):
+  - Statement (a), not a checkbox, shown under the title of the payment screen: "Your photos and
+    answers go to Alexis as soon as payment goes through." Until 2026-12-06 this was a required
+    checkbox: "I agree GingerBee may collect my photos and answers and send them to a licensed
+    practitioner who prepares the review for GingerBee."
+  - Consent (b), required checkbox, the only one Pay needs: "I understand this is a constitution
+    assessment and food guidance, not a medical diagnosis or treatment, and does not replace seeing a
+    healthcare provider."
+  - Optional training box (c), unchecked by default, under the heading "Optional", app copy: "Help
+    GingerBee improve tongue readings with your data". There is no further line about it on the
+    screen. The links to the Washington policy, the Privacy Policy and the Terms sit directly under
+    the box.
   - Report disclaimer, printed on every report: "This report is a constitution assessment and food
     guidance from a licensed practitioner. It is not a medical diagnosis or treatment. Consult a
     healthcare provider for medical concerns. If you are pregnant, trying to conceive, breastfeeding,
@@ -28,6 +30,8 @@ before the pages go live and the app is submitted.
 - Pages use two placeholders that we fill at publish: `PUBLISH_DATE` and `POSTMARK_RETENTION_DAYS`.
 
 Checked against backend commit `5d07047` and app commit `b27cef3`. The pages describe what that code does.
+The consent screen texts above were re-checked on 2026-12-06 against backend commit `a964a16` and app
+commit `4ffc73b`.
 
 ## Founder decisions already made
 
@@ -41,15 +45,19 @@ Checked against backend commit `5d07047` and app commit `b27cef3`. The pages des
 | 2026-12-03 | Training copies only with the separate optional box, asked on every review including follow-ups. Replaces the earlier disclosure-only design. |
 | 2026-12-03 | Terms 4.4 asks the buyer to confirm they are 18 or older. Age question C6 stays open. |
 | 2026-12-03 | Keep the existing Terms disclaimers unchanged until counsel answers C5. |
+| 2026-12-06 | No checkbox for collecting the photos and answers and sending them to the practitioner: paying for the review implies it. The payment screen states it in one sentence above Pay (statement (a) above). Counsel to confirm, C1. |
+| 2026-12-06 | The optional training box is a short title, "Help GingerBee improve tongue readings with your data", with no line of detail on the screen. What is kept and how is described in the policies linked under the box. Counsel to confirm, C3. |
 
 ## Questions
 
 **C1. Separate consents under MHMDA (may change the app before launch).**
-RCW 19.373.030 requires consent to collect and a separate consent to share. Consent (a) is one
-checkbox covering both (text above). Washington policy, Section 4: "Before a practitioner review, the
-app asks for your consent to collect your answers and photos and send them to a licensed practitioner
-who prepares the review for us". Since the practitioner is our processor, is one checkbox enough, or
-do we need two (collect; send)? A second box is a small change but must ship before launch.
+RCW 19.373.030 requires consent to collect and a separate consent to share. Since 2026-12-06 the app
+has no checkbox for either: statement (a) above sits under the title of the payment screen and the
+person then pays. Washington policy, Section 4: "Before you pay for a practitioner review, the app
+tells you that your answers and photos go to a licensed practitioner who prepares the review for us".
+The practitioner is our processor, and the photos and answers are what the review is made from. Is a
+plain statement followed by payment enough, or do we need a checkbox (one, or two: collect; send)?
+Putting a box back is a small change but must ship before launch.
 
 **C2. Processor agreement.**
 Privacy Section 4: "She acts for us as a service provider: she uses what you send only to prepare your
@@ -70,7 +78,10 @@ not make the copy. Copies already made no longer identify you, so they are kept 
 review or your account." (Support runs `reviewadmin training-off`, which works until delivery.) Does
 this meet the old promise and MHMDA consent for this use? Do existing users need advance notice under
 Privacy Section 9 ("We will notify you of significant changes via email or in-app notification")? Is
-keeping copies after withdrawal or account deletion acceptable because they are de-identified?
+keeping copies after withdrawal or account deletion acceptable because they are de-identified? Since
+2026-12-06 the box reads "Help GingerBee improve tongue readings with your data" and the screen says
+nothing more about it; the detail is in the policies linked directly under the box. Is that label
+specific and informed enough for this opt-in, or must the screen itself say what is kept?
 
 **C4. De-identification.**
 Washington policy, Section 3: "We take reasonable measures so it cannot be linked to you, we commit not
@@ -151,8 +162,8 @@ Chinese? Do the policies need a Chinese version, and which text controls if they
 1. An answer to each of C1 to C14: approve as written, or the change to make.
 2. Marked-up edits to any page sentence you want changed. We apply them as new commits on the branch
    and send you the diff.
-3. For C1: one box or two, with the exact wording if two. This changes the app and must be settled
-   before the app is submitted.
+3. For C1: whether the statement is enough, or a box (one or two) with the exact wording. This changes
+   the app and must be settled before the app is submitted.
 4. For C2: the clauses the practitioner service agreement must contain.
 5. Sign-off that the pages can be published. We publish only after that, then fill `PUBLISH_DATE` and
    `POSTMARK_RETENTION_DAYS`.
