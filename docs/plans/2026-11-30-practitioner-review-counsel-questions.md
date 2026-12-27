@@ -140,8 +140,8 @@ saves, submit). Acceptable under MHMDA deletion, or must we delete the rows or r
 
 **C11. Copies held by vendors.**
 Privacy Section 7: "Stripe keeps its own payment records under its own policies." Privacy Section 7:
-"Resend keeps copies of the review emails we sent you, which contain no health information, for
-RESEND_RETENTION_DAYS days, then deletes them." (Until 2026-12-18 the report email attached the report PDF;
+"Resend keeps copies of the review emails we sent you, which do not include your photos, answers or
+report, for RESEND_RETENTION_DAYS days, then deletes them." (Until 2026-12-18 the report email attached the report PDF;
 it no longer does.) Washington policy Section 5 also says "Data on our own systems is deleted with your
 account." Does MHMDA deletion require us to have Stripe or Resend delete their copies, and is this
 wording enough?
@@ -173,9 +173,18 @@ Medicine Practitioner. On GingerBee, she provides general wellness food guidance
 diagnosis, clinical treatment or a patient-provider relationship." Is the short line enough beside the
 license, or should it be the longer text (or other wording you give us)?
 
+**C38. Emails that only show a review was bought.**
+No review email carries photos, answers or report content, but three show that the person used a
+practitioner review: "Your review from [practitioner] is ready", "We've refunded your tongue review",
+and the reminder to finish sending answers. The pages now say the emails "do not include your photos,
+answers or report" rather than that they contain no health information. Does an email that only shows
+someone bought a review count as consumer health data under MHMDA? If so, does that change how Resend
+is described (Washington policy Section 3 lists it as receiving "the fact that you bought a practitioner
+review") or require a processor contract with Resend?
+
 ## What we need back
 
-1. An answer to each of C1 to C14 and C37: approve as written, or the change to make.
+1. An answer to each of C1 to C14, C37 and C38: approve as written, or the change to make.
 2. Marked-up edits to any page sentence you want changed. We apply them as new commits on the branch
    and send you the diff.
 3. For C1: whether the statement is enough, or a box (one or two) with the exact wording. This changes
