@@ -167,8 +167,8 @@ Chinese? Do the policies need a Chinese version, and which text controls if they
 **C37. The line under the practitioner's license.**
 (C15 to C36 are the questions your 18 Dec memo answered.) Since backend `a4a25a1`, one line sits directly
 under the practitioner's name and license number in the report PDF, the portal preview and the portal's
-Sent page; the app will show the same line: "General wellness and food guidance only, not a medical
-diagnosis." Your memo (C18) proposed a longer disclosure: "[Name] is a Washington-licensed East Asian
+Sent page, and the app shows it in English and Chinese (app `3725d09`): "General wellness and food
+guidance only, not a medical diagnosis." / "仅提供一般养生和饮食建议，不是医学诊断。" Your memo (C18) proposed a longer disclosure: "[Name] is a Washington-licensed East Asian
 Medicine Practitioner. On GingerBee, she provides general wellness food guidance only, not medical
 diagnosis, clinical treatment or a patient-provider relationship." Is the short line enough beside the
 license, or should it be the longer text (or other wording you give us)?
@@ -187,9 +187,16 @@ review count as consumer health data under MHMDA? If so, does that change how Re
 (Washington policy Section 3 lists it as receiving "the fact that you bought a practitioner review"),
 require a processor contract with Resend, or change what deletion must remove?
 
+**C39. The Chinese word for the practitioner.**
+The Chinese app calls the practitioner 医师 or 中医师 in about 40 strings, and her credential line reads
+"持证东亚医学执业医师（EAMP）". 医师 alone can read as "physician". Is that acceptable for an EAMP in
+Washington, or should it be 中医师 everywhere, or another term such as 东亚医学执业者? The app never calls
+her 医生 (doctor) or 营养师 (nutritionist); 医生 appears only when telling the user to see their own
+doctor.
+
 ## What we need back
 
-1. An answer to each of C1 to C14, C37 and C38: approve as written, or the change to make.
+1. An answer to each of C1 to C14 and C37 to C39: approve as written, or the change to make.
 2. Marked-up edits to any page sentence you want changed. We apply them as new commits on the branch
    and send you the diff.
 3. For C1: whether the statement is enough, or a box (one or two) with the exact wording. This changes
