@@ -164,9 +164,18 @@ training line and the report in Chinese as well (Chinese strings in `review_copy
 reviewed by a native speaker). Is English-only acceptable for Washington users who read the consent in
 Chinese? Do the policies need a Chinese version, and which text controls if they differ?
 
+**C37. The line under the practitioner's license.**
+(C15 to C36 are the questions your 18 Dec memo answered.) Since backend `a4a25a1`, one line sits directly
+under the practitioner's name and license number in the report PDF, the portal preview and the portal's
+Sent page; the app will show the same line: "General wellness and food guidance only, not a medical
+diagnosis." Your memo (C18) proposed a longer disclosure: "[Name] is a Washington-licensed East Asian
+Medicine Practitioner. On GingerBee, she provides general wellness food guidance only, not medical
+diagnosis, clinical treatment or a patient-provider relationship." Is the short line enough beside the
+license, or should it be the longer text (or other wording you give us)?
+
 ## What we need back
 
-1. An answer to each of C1 to C14: approve as written, or the change to make.
+1. An answer to each of C1 to C14 and C37: approve as written, or the change to make.
 2. Marked-up edits to any page sentence you want changed. We apply them as new commits on the branch
    and send you the diff.
 3. For C1: whether the statement is enough, or a box (one or two) with the exact wording. This changes
