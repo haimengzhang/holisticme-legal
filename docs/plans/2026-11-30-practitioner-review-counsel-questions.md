@@ -173,14 +173,19 @@ Medicine Practitioner. On GingerBee, she provides general wellness food guidance
 diagnosis, clinical treatment or a patient-provider relationship." Is the short line enough beside the
 license, or should it be the longer text (or other wording you give us)?
 
-**C38. Emails that only show a review was bought.**
-No review email carries photos, answers or report content, but three show that the person used a
-practitioner review: "Your review from [practitioner] is ready", "We've refunded your tongue review",
-and the reminder to finish sending answers. The pages now say the emails "do not include your photos,
-answers or report" rather than that they contain no health information. Does an email that only shows
-someone bought a review count as consumer health data under MHMDA? If so, does that change how Resend
-is described (Washington policy Section 3 lists it as receiving "the fact that you bought a practitioner
-review") or require a processor contract with Resend?
+**C38. Records that only show a review exists.**
+Several things hold no photos, answers or report content, but do show that a person started or bought a
+practitioner review:
+- three emails: "Your review from [practitioner] is ready", "We've refunded your tongue review", and the
+  reminder to finish sending answers;
+- the request record created before payment: email, consent choices, the Washington residency statement,
+  and for a follow-up a link to the earlier review (answers and photo choices arrive only after payment);
+- the practitioner access log: who acted, the action, the request id and the time (also C10).
+The pages now say what each leaves out ("does not include your photos, answers or report") instead of
+saying it holds no health information. Does a record or email that only shows someone started or bought a
+review count as consumer health data under MHMDA? If so, does that change how Resend is described
+(Washington policy Section 3 lists it as receiving "the fact that you bought a practitioner review"),
+require a processor contract with Resend, or change what deletion must remove?
 
 ## What we need back
 
