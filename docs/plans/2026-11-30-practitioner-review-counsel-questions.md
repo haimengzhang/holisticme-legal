@@ -28,7 +28,8 @@ before the pages go live and the app is submitted.
 - The consent screen has one link, "Terms and privacy" (founder decision 2026-12-06; it had three). It
   opens the front page of the legal site, which lists the Privacy Policy, the Terms of Service, Data &
   Privacy Choices and the Washington policy. The app has no direct link to the Washington policy.
-- Pages use two placeholders that we fill at publish: `PUBLISH_DATE` and `POSTMARK_RETENTION_DAYS`.
+- Pages use two placeholders that we fill at publish: `PUBLISH_DATE` and `RESEND_RETENTION_DAYS`.
+- Review emails go through Resend (backend `REVIEW_EMAIL_PROVIDER=resend`; staging since 2026-12-17). Production must be set the same way before the pages go live, or the pages must name Postmark again. Since backend `9a878d7` (2026-12-18) no review email carries an attachment or health data: the report is read in the app.
 
 Checked against backend commit `5d07047` and app commit `b27cef3`. The pages describe what that code does.
 The consent screen texts above were re-checked on 2026-12-06 against backend commit `a964a16` and app
@@ -138,11 +139,12 @@ contain no health information)". The log holds actor, action, time and request i
 saves, submit). Acceptable under MHMDA deletion, or must we delete the rows or remove the request id?
 
 **C11. Copies held by vendors.**
-Privacy Section 7: "Stripe keeps its own payment records under its own policies." Privacy Section 7 and
-Washington policy Section 5: "Postmark keeps copies of emails we sent you, including your report PDF, for
-POSTMARK_RETENTION_DAYS days, then deletes them." Washington policy Section 5 also says "Data on our own
-systems is deleted with your account." Does MHMDA deletion require us to have Stripe or Postmark delete
-their copies, and is this wording enough?
+Privacy Section 7: "Stripe keeps its own payment records under its own policies." Privacy Section 7:
+"Resend keeps copies of the review emails we sent you, which contain no health information, for
+RESEND_RETENTION_DAYS days, then deletes them." (Until 2026-12-18 the report email attached the report PDF;
+it no longer does.) Washington policy Section 5 also says "Data on our own systems is deleted with your
+account." Does MHMDA deletion require us to have Stripe or Resend delete their copies, and is this
+wording enough?
 
 **C12. License for training copies.**
 Terms 4.4: "if you tick the optional box on the consent screen for a review, you allow us to keep and
@@ -171,4 +173,4 @@ Chinese? Do the policies need a Chinese version, and which text controls if they
    the app and must be settled before the app is submitted.
 4. For C2: the clauses the practitioner service agreement must contain.
 5. Sign-off that the pages can be published. We publish only after that, then fill `PUBLISH_DATE` and
-   `POSTMARK_RETENTION_DAYS`.
+   `RESEND_RETENTION_DAYS`.
